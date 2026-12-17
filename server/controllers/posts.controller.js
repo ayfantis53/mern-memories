@@ -5,10 +5,11 @@ import mongoose from "mongoose";
 import PostMessage from "../models/posts.model.js";
 
 
-/* @DESC   CreatePosts ------------------------------------------------------------------------------------
-*  @ROUTE  POST /posts
-*  @ACCESS public  
-*---------------------------------------------------------------------------------------------------------*/
+/** --------------------------------------------------------------------------
+ * @route   POST api/posts
+ * @desc    CreatePosts.
+ * @access  Public
+ * -------------------------------------------------------------------------- */
 export const createPosts = async(req, res) => {
     const post    = req.body;
     const newPost = new PostMessage({ ...post, creator: req.userId, createdAt: new Date().toISOString() });
@@ -22,10 +23,12 @@ export const createPosts = async(req, res) => {
     }
 }
 
-/* @DESC   GetPosts ---------------------------------------------------------------------------------------
-*  @ROUTE  GET /posts
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   GET api/posts
+ * @desc    GetPosts.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const getPosts = async(req, res) => {
     const { page } = req.query;
 
@@ -43,10 +46,12 @@ export const getPosts = async(req, res) => {
     }
 }
 
-/* @DESC   getPostsBySearch -------------------------------------------------------------------------------
-*  @ROUTE  GET /posts
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   GET api/posts
+ * @desc    Fetch a post by a keyword or tag.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const getPostsBySearch = async (req, res) => { 
     const { searchQuery, tags } = req.query;
     
@@ -61,10 +66,12 @@ export const getPostsBySearch = async (req, res) => {
     }
 }
 
-/* @DESC   GetPosts ---------------------------------------------------------------------------------------
-*  @ROUTE  POST /post
-*  @ACCESS public  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   GET /api/post
+ * @desc    Fetch all existing Posts.
+ * @access  Public
+ * -------------------------------------------------------------------------- */
 export const getPost = async(req, res) => {
     const { id } = req.params;
 
@@ -77,10 +84,12 @@ export const getPost = async(req, res) => {
     }
 }
 
-/* @DESC   UpdatePosts ------------------------------------------------------------------------------------
-*  @ROUTE  PATCH(UPDATE) /posts/:id
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   PUT /api/posts/:id
+ * @desc    Update info on a specific post.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const updatePosts = async(req, res) => {
     const { id: _id } = req.params;
     const post        = req.body;
@@ -93,10 +102,12 @@ export const updatePosts = async(req, res) => {
     res.json(updatedPost);
 }
 
-/* @DESC   DeletePosts ------------------------------------------------------------------------------------
-*  @ROUTE  DELETE /posts/:id
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   GET /api/posts/:id
+ * @desc    Delete specific post.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const deletePosts = async(req, res) => {
     const { id } = req.params;
     
@@ -108,10 +119,12 @@ export const deletePosts = async(req, res) => {
     res.json('Post Deleted Successfully');
 }
 
-/* @DESC   LikePosts --------------------------------------------------------------------------------------
-*  @ROUTE  PATCH(UPDATE) /posts/:id/likePost
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   PUT /api/posts/:id/likePost
+ * @desc    Update the Like on a post.
+ * @access  Private 
+ * -------------------------------------------------------------------------- */
 export const likePosts = async(req, res) => {
     const { id } = req.params;
 
@@ -136,10 +149,12 @@ export const likePosts = async(req, res) => {
     res.json(updatedPost);
 }
 
-/* @DESC   commentPost ------------------------------------------------------------------------------------
-*  @ROUTE  POST /posts/:id/commentPost
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   POST /api/posts/:id/commentPost
+ * @desc    Add a comment to a specific post.
+ * @access  Private
+ * -------------------------------------------------------------------------- */
 export const commentPost = async(req, res) => {
     const { id    }   = req.params;
     const { value }   = req.body;

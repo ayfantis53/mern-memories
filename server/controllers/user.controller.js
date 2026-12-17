@@ -6,10 +6,12 @@ import jwt from 'jsonwebtoken';
 import User from '../models/users.model.js';
 
 
-/* @DESC   loginUser --------------------------------------------------------------------------------------
-*  @ROUTE  POST /user/signin
-*  @ACCESS private  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   POST api/user/signin
+ * @desc    Register a new User.
+ * @access  Private
+ * -------------------------------------------------------------------------- */
 export const signin = async (req, res) => {
     const { email, password } = req.body;
 
@@ -33,10 +35,12 @@ export const signin = async (req, res) => {
     }
 }
 
-/* @DESC   registerUser -----------------------------------------------------------------------------------
-*  @ROUTE  POST /user/signup
-*  @ACCESS public  
-*---------------------------------------------------------------------------------------------------------*/
+
+/** --------------------------------------------------------------------------
+ * @route   POST api/user/signup
+ * @desc    Register a new User.
+ * @access  Public
+ * -------------------------------------------------------------------------- */
 export const signup = async (req, res) => {
     const { email, password,  confirmPassword, firstName, lastName } = req.body;
 

@@ -9,28 +9,33 @@ import Navbar      from './components/Navbar/Navbar';
 import PostDetails from './components/PostDetails/PostDetails';
 
 
-/** ----------------------------------------------------------------------------------------
-* 
-* @returns Main Component of web app
-* ----------------------------------------------------------------------------------------*/
+/**
+ * Root Application Component
+ * Configures client-side routing, global layout structure, and toast notifications.
+ */
 function App() {
   
   const user = JSON.parse(localStorage.getItem('profile'));
 
   return (
-    <Router>
-      <Container maxWidth='xl' sx={{mb:4}}>
-        <Navbar />
-          <Routes>
-            <Route path='/'             element       = { <Navigate replace to='/posts'/> } />
-            <Route path='/posts'        element       = { <Home/>                         } />
-            <Route path='/posts/search' exact element = { <Home/>                         } />
-            <Route path='/posts/:id'    element       = { <PostDetails/>                  } />
-            <Route path='/auth'         element       = { (!user ? <Auth/> : <Navigate replace to='/posts'/>)} />
-          </Routes>
-      </Container> 
-    </Router>
-      
+    <>
+      {/* Enable client-side routing across the application */}
+      <Router>
+        <Container maxWidth='xl' sx={{mb:4}}>
+          {/* Persistent top navigation bar */}
+          <Navbar />
+
+            {/* Route definitions mapping URL paths to page components */}
+            <Routes>
+              <Route path='/'             element       = { <Navigate replace to='/posts'/> } />
+              <Route path='/posts'        element       = { <Home/>                         } />
+              <Route path='/posts/search' exact element = { <Home/>                         } />
+              <Route path='/posts/:id'    element       = { <PostDetails/>                  } />
+              <Route path='/auth'         element       = { (!user ? <Auth/> : <Navigate replace to='/posts'/>)} />
+            </Routes>
+        </Container> 
+      </Router>
+    </>
   );
 }
 

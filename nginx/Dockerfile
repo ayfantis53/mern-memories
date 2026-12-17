@@ -6,9 +6,11 @@
 #  | |\  | |_| || || |\  |/  \ 
 #  |_| \_|\____|___|_| \_/_/\_\                             
 #
+#
 # NGINX
 #
 # https://github.com/ayfantis53/mern-memories/blob/master/nginx/Dockerfile
+
 
 ############################################################################################
 # Nginx Building Layer

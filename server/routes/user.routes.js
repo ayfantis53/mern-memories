@@ -1,3 +1,8 @@
+/**
+ * @fileoverview Routes for managing Users resources.
+ * Base path: /api/users
+ */
+
 // npm installs
 import express from 'express';
 
@@ -5,15 +10,21 @@ import express from 'express';
 import { signin, signup } from '../controllers/user.controller.js';
 
 
-/** -------------------------------------------------------------------------------------------
- *  All routes for Users
- ** ----------------------------------------------------------------------------------------- */
-
 // create a new router object which is an isolated instance of middleware and routing functions.
 const router = express.Router();
 
-// CREATE routes.
+/**
+ * @route   POST /api/signin
+ * @desc    Sign in User.
+ * @body    { title: String (required), description: String }
+ */
 router.post('/signin', signin);
+
+/**
+ * @route   POST /api/signup
+ * @desc    Create a new User.
+ * @body    { title: String (required), description: String }
+ */
 router.post('/signup', signup);
 
 
