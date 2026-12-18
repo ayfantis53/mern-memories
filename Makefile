@@ -34,24 +34,15 @@ client-setup:
 # setup server.
 server-setup:
 	cd server && npm install
-# setup app.
-app-setup:
-	cd client && npm install && \
-	cd ../server && npm install
-
 
 # --- Run Targets ---
 
 # setup client.
-client:
+client-start:
 	cd client && npm start
 # setup server.
-server:
+server-start:
 	cd server && npm start
-# setup app.
-app:
-	cd server && npm start && \
-	cd ../client && npm start
 
 # --- Docker Targets ---
 
@@ -93,11 +84,14 @@ k8s-stop:
 # .PHONY tells Make that 'clean' is not a physical file.
 .PHONY: clean clean-all clean-docker
 
-clean-all: clean clean-docker
+clean-all: clean clean-docker clean-npm
 
 # Clean up build artifacts uses .gitignore.
 clean:
-	git clean -fdX
+	git clean -fdX -e "!.env*"
 
-docker-clean:
+clean-docker:
 	docker rmi ${CLIENT_TARGET} ${SERVER_TARGET} ${NGINX_TARGET}
+
+clean-npm:
+	npx kill-port 3000 5173 5000

@@ -1,10 +1,10 @@
 // npm installs
 import '@testing-library/jest-dom'
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router';
-import { Provider            } from 'react-redux';
-import { ThemeProvider       } from '@mui/material';
+import { ThemeProvider } from '@mui/material';
+import userEvent from '@testing-library/user-event';
 import { GoogleOAuthProvider } from '@react-oauth/google';
-import userEvent         from '@testing-library/user-event';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 // project imports
@@ -15,9 +15,9 @@ import Form from '../../components/Form/Form';
 
 const google_client_id = process.env.REACT_APP_GOOGLE_CLIENT_ID;
 
-/** ----------------------------------------------------------------------------------------
- *  Validate Form Component rendering
- * ---------------------------------------------------------------------------------------- */ 
+// ============================================================================
+// Validate Auth Form rendering.
+// ============================================================================
 describe('|--------------------- memory-form.test.js render ---------------------|', () => {
 
     // -- Hook to render page before each test.
@@ -93,5 +93,4 @@ describe('|--------------------- memory-form.test.js render --------------------
         // Verify that button calls onsubmit.
         expect(handleSubmitMock).toHaveBeenCalled();
     });
-  
 });
