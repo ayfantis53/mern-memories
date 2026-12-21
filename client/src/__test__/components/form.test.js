@@ -16,16 +16,14 @@ import Form from '../../components/Form/Form';
 const google_client_id = process.env.REACT_APP_GOOGLE_CLIENT_ID;
 
 // ============================================================================
-// Validate Auth Form rendering.
+// Validate Auth Form rendering without any user logged in.
 // ============================================================================
-describe('|--------------------- memory-form.test.js render ---------------------|', () => {
+describe('|--------------------- memory-form.test.js render without user ---------------------|', () => {
 
     // =====================
     // -- Hook to render page before each test.
     // =====================
     beforeEach(async () => {
-        const user = JSON.parse(localStorage.getItem('profile'));
-
         const mockFunction = jest.fn();
 
         // render page.
@@ -47,10 +45,72 @@ describe('|--------------------- memory-form.test.js render --------------------
     });
 
     // =====================
+    // -- Hook to cleanup tests.
+    // =====================
+    afterEach(() => {
+        // Clean up localStorage and mocks after each test
+        localStorage.clear();
+        jest.clearAllMocks();
+    });
+
+    // =====================
     // -- Validate page renders correctly.
     // =====================
     test('renders Form Memory page', () => {
         expect(screen.getByText("Please Sign in to create posts and see others posts")).toBeInTheDocument();
+    });
+});
+
+
+// ============================================================================
+// Validate Auth Form rendering with a user logged in.
+// ============================================================================
+describe('|--------------------- memory-form.test.js render with user ---------------------|', () => {
+
+    // Create the mock function.
+    const mockSetCurrentId = jest.fn();
+
+    // =====================
+    // -- Hook to render page before each test.
+    // =====================
+    beforeEach(async () => {
+        // Set a valid user in localStorage before each test.
+        const mockUser = {
+            result: {
+                name: 'Jane Doe',
+                email: 'jane@example.com',
+                _id: '12345',
+            },
+            token: 'fake-jwt-token',
+        };
+
+        localStorage.setItem('profile', JSON.stringify(mockUser));
+
+        // render page.
+        render(
+            <Provider store={store}>
+                <ThemeProvider theme={theme}>
+                <GoogleOAuthProvider clientId={google_client_id}>
+                    <BrowserRouter>
+                    <Form currentId={0} setCurrentId={mockSetCurrentId} />
+                    </BrowserRouter>
+                </GoogleOAuthProvider>
+                </ThemeProvider>
+            </Provider>
+        );
+
+        /** provide an empty implementation for window.alert. */
+        // remember the jsdom alert.
+        window.alert = () => {}; 
+    });
+
+    // =====================
+    // -- Hook to cleanup tests.
+    // =====================
+    afterEach(() => {
+        // Clean up localStorage and mocks after each test
+        localStorage.clear();
+        jest.clearAllMocks();
     });
 
     // =====================
@@ -58,9 +118,9 @@ describe('|--------------------- memory-form.test.js render --------------------
     // =====================
     test('Inputs Initially empty', () => { 
         // Find input fields.
-        const titleInputElement   = screen.getByRole('textbox', { name: 'Title' });
-        const messageInputElement = screen.getByRole('textbox', { name: 'Message' });
-        const tagsInputElement    = screen.getByRole('textbox', { name: 'Tags' });
+        const titleInputElement   = screen.getByRole('textbox', { name: /title/i });
+        const messageInputElement = screen.getByRole('textbox', { name: /message/i });
+        const tagsInputElement    = screen.getByRole('textbox', { name: /tags/i });
 
         // Verify inputs are empty or properly initialized.
         expect(titleInputElement.value).toBe('');
@@ -73,9 +133,9 @@ describe('|--------------------- memory-form.test.js render --------------------
     // =====================
     test('Input populate correctly Memory form fields', () => {
         // Find input fields.
-        const titleInputElement   = screen.getByRole('textbox', { name: 'Title' });
-        const messageInputElement = screen.getByRole('textbox', { name: 'Message' });
-        const tagsInputElement    = screen.getByRole('textbox', { name: 'Tags' });
+        const titleInputElement   = screen.getByRole('textbox', { name: /title/i });
+        const messageInputElement = screen.getByRole('textbox', { name: /message/i });
+        const tagsInputElement    = screen.getByRole('textbox', { name: /tags/i });
 
         // Enter in a text.
         userEvent.type(titleInputElement,   "Title Test");

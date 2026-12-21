@@ -24,8 +24,6 @@ describe('|--------------------- auth-form.test.js render ---------------------|
     // -- Hook to render page before each test.
     // =====================
     beforeEach(async () => {
-        const user = JSON.parse(localStorage.getItem('profile'));
-
         // render page.
         render(
             <Provider store={store}>
