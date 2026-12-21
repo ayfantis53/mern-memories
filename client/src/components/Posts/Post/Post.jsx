@@ -1,11 +1,11 @@
 // npm installs
 import moment from 'moment';
-import { useState    }    from 'react';
-import { useDispatch }    from 'react-redux';
-import { useNavigate }    from 'react-router';
-import DeleteIcon         from '@mui/icons-material/Delete';
-import MoreHorizIcon      from '@mui/icons-material/MoreHoriz';
-import ThumbUpAltIcon     from '@mui/icons-material/ThumbUpAlt';
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
+import DeleteIcon from '@mui/icons-material/Delete';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
+import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt';
 import ThumbUpAltOutlined from '@mui/icons-material/ThumbUpAltOutlined';
 import { CardContent, Button, Typography } from '@mui/material';
 

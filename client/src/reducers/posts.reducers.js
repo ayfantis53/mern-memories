@@ -6,7 +6,9 @@
  */
  const postReducer = (state = { isLoading: true, posts: [] }, action) => {
     switch (action.type) {
-        // LOADING ------------------------------
+        // =====================
+        // LOADING
+        // =====================
         case 'START_LOADING':
             return { 
                 ...state, 
@@ -17,7 +19,9 @@
                 ...state, 
                 isLoading:      false 
             };
-        // CREATE -------------------------------
+        // =====================
+        // CREATE
+        // =====================
         case 'CREATE':
             return { 
                 ...state, 
@@ -25,7 +29,9 @@
                     ...state.posts, 
                     action.payload] 
                 };
-        // READ ---------------------------------
+        // =====================
+        // READ
+        // =====================
         case 'FETCH_POST':
             return { 
                 ...state, 
@@ -43,7 +49,9 @@
                 ...state, 
                 posts:         action.payload.data 
             };
-        // UPDATE -------------------------------
+        // =====================
+        // UPDATE
+        // =====================
         case 'UPDATE':
             return { 
                 ...state, 
@@ -67,7 +75,9 @@
                     return post;
                 })
             };
-        // DELETE -------------------------------
+        // =====================
+        // DELETE
+        // =====================
         case 'DELETE':
             return { 
                 ...state, 

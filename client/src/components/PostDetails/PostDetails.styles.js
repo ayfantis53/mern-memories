@@ -4,7 +4,7 @@ import { Paper} from "@mui/material";
 
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const PostCard = styled('div')(({ theme }) => ({
@@ -17,7 +17,7 @@ export const PostCard = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Section = styled('div')(({ theme }) => ({
@@ -27,7 +27,7 @@ export const Section = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const ImgSection = styled('div')(({ theme }) => ({
@@ -38,7 +38,7 @@ export const ImgSection = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled html img, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html img, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Img = styled('img')(({ theme }) => ({
@@ -49,7 +49,7 @@ export const Img = styled('img')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Recommended = styled('div')(({ theme }) => ({
@@ -60,7 +60,7 @@ export const Recommended = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled Paper, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Paper, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const LoadingPaper = styled(Paper)(({ theme }) => ({
@@ -73,7 +73,7 @@ export const LoadingPaper = styled(Paper)(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Outer = styled('div')(({ theme }) => ({
@@ -82,7 +82,7 @@ export const Outer = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Inner = styled('div')(({ theme }) => ({

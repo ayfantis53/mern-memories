@@ -4,7 +4,7 @@ import { Card, CardActions, CardMedia, Typography } from '@mui/material';
 
 
 /**
- *  styled Card, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Card, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const PostCard = styled(Card)(({ theme }) => ({
@@ -17,7 +17,7 @@ export const PostCard = styled(Card)(({ theme }) => ({
 }));
 
 /**
- *  styled Card, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Card, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const PostMedia = styled(CardMedia)(({ theme }) => ({
@@ -28,7 +28,7 @@ export const PostMedia = styled(CardMedia)(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Overlay = styled('div')(({ theme }) => ({
@@ -39,7 +39,7 @@ export const Overlay = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Details = styled('div')(({ theme }) => ({
@@ -49,7 +49,7 @@ export const Details = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled Typography, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Typography, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Title = styled(Typography)(({ theme }) => ({
@@ -57,7 +57,7 @@ export const Title = styled(Typography)(({ theme }) => ({
 }));
 
 /**
- *  styled CardActions, with embedded styles written in CSS-in-JS style.
+ *  @desc styled CardActions, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const PostActions = styled(CardActions)(({ theme }) => ({
@@ -67,7 +67,7 @@ export const PostActions = styled(CardActions)(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Overlay2 = styled('div')(({ theme }) => ({

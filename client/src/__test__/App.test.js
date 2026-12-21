@@ -17,6 +17,10 @@ const google_client_id = process.env.REACT_APP_GOOGLE_CLIENT_ID;
 // Validate App rendering.
 // ============================================================================
 describe('|--------------------- App.test.js ---------------------|',() => {
+
+  // =====================
+  // -- Render Home page.
+  // =====================
   test('renders default page', () => {
     render(
       <Provider store={store}>
@@ -27,6 +31,8 @@ describe('|--------------------- App.test.js ---------------------|',() => {
         </ThemeProvider>
       </Provider>
     );
+
     expect(screen.getByText(/No Posts/i)).toBeInTheDocument();
   });
+
 });

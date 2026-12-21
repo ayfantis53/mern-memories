@@ -1,8 +1,8 @@
 // npm installs
 import moment from 'moment';
-import { useEffect                } from "react";
+import { useEffect } from "react";
+import { useNavigate, useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate, useParams   } from 'react-router';
 import { Typography, Paper, CircularProgress, Divider } from "@mui/material";
 
 // project imports

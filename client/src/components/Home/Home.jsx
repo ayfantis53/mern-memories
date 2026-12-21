@@ -1,14 +1,14 @@
 // npm installs
-import { useState    } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate, useLocation } from 'react-router';
 import { Button, Chip, Container, Grow, Grid, TextField, Autocomplete } from '@mui/material';
 
 // project imports
+import Form from '../Form/Form';
+import Posts from '../Posts/Posts';
 import * as Styled from './Home.styles';
-import Form      from '../Form/Form';
-import Posts     from '../Posts/Posts';
-import Paginate  from '../Paginate/Paginate';
+import Paginate from '../Paginate/Paginate';
 import { getPostsBySearch } from '../../actions/posts';
 
 

@@ -5,7 +5,7 @@ import { AppBar, Avatar, Toolbar, Typography, Button } from '@mui/material';
 
 
 /**
- *  styled NavBar, with embedded styles written in CSS-in-JS style.
+ *  @desc styled NavBar, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const NavBar = styled(AppBar)(({ theme }) => ({
@@ -23,7 +23,7 @@ export const NavBar = styled(AppBar)(({ theme }) => ({
 }));
 
 /**
- *  styled Link, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Link, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const HomeLink = styled(Link)(({ theme }) => ({
@@ -32,7 +32,7 @@ export const HomeLink = styled(Link)(({ theme }) => ({
 }));
 
 /**
- *  styled Toolbar, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Toolbar, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Tools = styled(Toolbar)(({ theme }) => ({
@@ -45,7 +45,7 @@ export const Tools = styled(Toolbar)(({ theme }) => ({
 }));
 
 /**
- *  styled html img, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html img, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Img = styled('img')(({ theme }) => ({
@@ -55,7 +55,7 @@ export const Img = styled('img')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Div = styled('div')(({ theme }) => ({
@@ -71,7 +71,7 @@ export const Div = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled Avatar, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Avatar, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const UserIcon = styled(Avatar)(({ theme }) => ({
@@ -80,7 +80,7 @@ export const UserIcon = styled(Avatar)(({ theme }) => ({
 }));
 
 /**
- *  styled Typography, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Typography, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Username = styled(Typography)(({ theme }) => ({
@@ -90,7 +90,7 @@ export const Username = styled(Typography)(({ theme }) => ({
 }));
 
 /**
- *  styled Button, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Button, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const LogoutBtn = styled(Button)(({ theme }) => ({

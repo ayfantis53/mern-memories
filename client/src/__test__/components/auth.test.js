@@ -20,7 +20,9 @@ const google_client_id = process.env.REACT_APP_GOOGLE_CLIENT_ID;
 // ============================================================================ 
 describe('|--------------------- auth-form.test.js render ---------------------|', () => {
 
+    // =====================
     // -- Hook to render page before each test.
+    // =====================
     beforeEach(async () => {
         const user = JSON.parse(localStorage.getItem('profile'));
 
@@ -43,18 +45,24 @@ describe('|--------------------- auth-form.test.js render ---------------------|
         window.alert = () => {}; 
     });
 
+    // =====================
     // -- Hook to reset page after each test.
+    // =====================
     afterEach(() => {
         // restore the jsdom alert.
         window.alert = jsdomAlert;
     });
 
+    // =====================
     // -- Validate page renders correctly.
+    // =====================
     test('renders Auth SignIn page', () => {
         expect(screen.getByText("Dont have an account? Sign Up")).toBeInTheDocument();
     });
 
+    // =====================
     // -- Validate inputs are empty.
+    // =====================
     test('Inputs Initially empty', () => { 
         // Find input fields.
         const emailInputElement = screen.getByRole('textbox', { name: 'Email Address' });
@@ -63,7 +71,9 @@ describe('|--------------------- auth-form.test.js render ---------------------|
         expect(emailInputElement.value).toBe('');
     });
 
+    // =====================
     // -- Validate inputs to textFields populate correctly.
+    // =====================
     test('Input populate correctly Sign In fields', () => {
         // Find input fields.
         const emailInputElement = screen.getByRole('textbox', { name: 'Email Address' });
@@ -75,7 +85,9 @@ describe('|--------------------- auth-form.test.js render ---------------------|
         expect(emailInputElement.value).toBe("user0@example.com");
     });
 
+    // =====================
     // -- Add "Sign In" button is responsive.
+    // =====================
     test('Validate "Sign In" button is being called when pressed', () => {
         // Mock onSubmit button.
         const handleSignInMock = jest.fn();
@@ -87,4 +99,5 @@ describe('|--------------------- auth-form.test.js render ---------------------|
         // Verify that button calls onsubmit.
         expect(handleSignInMock).toHaveBeenCalled();
     });
+    
 });

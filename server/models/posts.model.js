@@ -15,8 +15,6 @@ import mongoose from "mongoose";
  * @property {list} comments       - Texts other users can leave about the post.
  * @property {Date} createdAt      - Time of creation.
  */
-
-// assign the Mongoose Schema constructor function and create a new schema object.
 const postSchema = mongoose.Schema({
     title:        String,
     message:      String,

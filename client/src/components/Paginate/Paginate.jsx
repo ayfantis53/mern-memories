@@ -1,6 +1,6 @@
 // npm installs
-import { useEffect      } from 'react';
-import { Link           } from 'react-router';
+import { useEffect } from 'react';
+import { Link } from 'react-router';
 import { PaginationItem } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 

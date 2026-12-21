@@ -10,8 +10,6 @@ import mongoose from "mongoose";
  * @property {string} password - Hashed password string (never store plain text).
  * @property {string} id       - Id for finding entry in db.
  */
-
-// assign the Mongoose Schema constructor function and create a new schema object.
 const userSchema = mongoose.Schema({
     name: { 
         type: String, required: true 

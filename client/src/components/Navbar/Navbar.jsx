@@ -1,9 +1,9 @@
 // npm installs
-import { useState, useEffect, useCallback      } from 'react';
-import { jwtDecode                             } from 'jwt-decode';
-import { useDispatch                           } from 'react-redux';
-import { useNavigate, useLocation              } from 'react-router';
-import { Button                                } from '@mui/material';
+import { jwtDecode } from 'jwt-decode';
+import { Button } from '@mui/material';
+import { useDispatch } from 'react-redux';
+import { useNavigate, useLocation } from 'react-router';
+import { useState, useEffect, useCallback } from 'react';
 
 // project imports
 import * as Styled from './Navbar.styles';

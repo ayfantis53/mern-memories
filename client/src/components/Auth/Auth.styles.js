@@ -4,7 +4,7 @@ import { Avatar, Paper, Button, Container } from "@mui/material";
 
 
 /**
- *  styled Container, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Container, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Root = styled(Container)(({ theme }) => ({
@@ -14,7 +14,7 @@ export const Root = styled(Container)(({ theme }) => ({
 }));
 
 /**
- *  styled Paper, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Paper, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const PostPaper = styled(Paper)(({ theme }) => ({
@@ -26,7 +26,7 @@ export const PostPaper = styled(Paper)(({ theme }) => ({
 }));
 
 /**
- *  styled Avatar, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Avatar, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const LockIcon = styled(Avatar)(({ theme }) => ({
@@ -35,7 +35,7 @@ export const LockIcon = styled(Avatar)(({ theme }) => ({
 }));
 
 /**
- *  styled html form, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html form, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Form = styled('form')(({ theme }) => ({
@@ -44,7 +44,7 @@ export const Form = styled('form')(({ theme }) => ({
 }));
 
 /**
- *  styled Button, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Button, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const GoogleBtn = styled(Button)(({ theme }) => ({
@@ -52,7 +52,7 @@ export const GoogleBtn = styled(Button)(({ theme }) => ({
 }));
 
 /**
- *  styled Button, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Button, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const SubmitBtn = styled(Button)(({ theme }) => ({

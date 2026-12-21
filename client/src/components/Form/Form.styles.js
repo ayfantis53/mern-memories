@@ -4,7 +4,7 @@ import { Paper  } from '@mui/material';
 
 
 /**
- *  styled Paper, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Paper, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const PostContainer = styled(Paper)(({ theme }) => ({
@@ -12,7 +12,7 @@ export const PostContainer = styled(Paper)(({ theme }) => ({
 }));
 
 /**
- *  styled Paper, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Paper, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Warning = styled(Paper)(({ theme }) => ({
@@ -21,7 +21,7 @@ export const Warning = styled(Paper)(({ theme }) => ({
 
 
 /**
- *  styled html form, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html form, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Form = styled('form')(({ theme }) => ({
@@ -33,7 +33,7 @@ export const Form = styled('form')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const FileInput = styled('div')(({ theme }) => ({
@@ -42,7 +42,7 @@ export const FileInput = styled('div')(({ theme }) => ({
 }));
 
 /**
- *  styled html div, with embedded styles written in CSS-in-JS style.
+ *  @desc styled html div, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const SubmitBtn = styled('div')(({ theme }) => ({

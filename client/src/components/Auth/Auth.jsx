@@ -1,15 +1,15 @@
 // npm installs
-import { useState    }  from "react";
-import { useDispatch }  from 'react-redux';
-import { useNavigate }  from 'react-router';
+import { useState } from "react";
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router';
+import { GoogleLogin } from '@react-oauth/google';
 import { Typography, Button, Grid } from "@mui/material";
-import { GoogleLogin              } from '@react-oauth/google';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 
 // project imports
+import Icon from "./Icon";
+import Input from "./Input";
 import * as Styled from './Auth.styles';
-import Icon               from "./Icon";
-import Input              from "./Input";
 import { signIn, signUp } from '../../actions/auth';
 
 

@@ -1,5 +1,5 @@
 // npm installs
-import { useSelector            } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { Grid, CircularProgress } from '@mui/material';
 
 // project imports

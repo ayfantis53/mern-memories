@@ -20,7 +20,9 @@ const google_client_id = process.env.REACT_APP_GOOGLE_CLIENT_ID;
 // ============================================================================
 describe('|--------------------- memory-form.test.js render ---------------------|', () => {
 
+    // =====================
     // -- Hook to render page before each test.
+    // =====================
     beforeEach(async () => {
         const user = JSON.parse(localStorage.getItem('profile'));
 
@@ -44,13 +46,16 @@ describe('|--------------------- memory-form.test.js render --------------------
         window.alert = () => {}; 
     });
 
-
+    // =====================
     // -- Validate page renders correctly.
+    // =====================
     test('renders Form Memory page', () => {
         expect(screen.getByText("Please Sign in to create posts and see others posts")).toBeInTheDocument();
     });
 
+    // =====================
     // -- Validate inputs are empty.
+    // =====================
     test('Inputs Initially empty', () => { 
         // Find input fields.
         const titleInputElement   = screen.getByRole('textbox', { name: 'Title' });
@@ -63,7 +68,9 @@ describe('|--------------------- memory-form.test.js render --------------------
         expect(tagsInputElement.value).toBe('');
     });
 
+    // =====================
     // -- Validate inputs to textFields populate correctly.
+    // =====================
     test('Input populate correctly Memory form fields', () => {
         // Find input fields.
         const titleInputElement   = screen.getByRole('textbox', { name: 'Title' });
@@ -81,7 +88,9 @@ describe('|--------------------- memory-form.test.js render --------------------
         expect(tagsInputElement.value).toBe('tag_test');
     });
 
+    // =====================
     // -- Add "Submit" button is responsive.
+    // =====================
     test('Validate "Submit" button is being called when pressed', () => {
         // Mock onSubmit button.
         const handleSubmitMock = jest.fn();
@@ -93,4 +102,5 @@ describe('|--------------------- memory-form.test.js render --------------------
         // Verify that button calls onsubmit.
         expect(handleSubmitMock).toHaveBeenCalled();
     });
+    
 });

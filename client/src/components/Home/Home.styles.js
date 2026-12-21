@@ -4,7 +4,7 @@ import { AppBar, Grid, Paper } from '@mui/material';
 
 
 /**
- *  styled Grid, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Grid, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const HomeGrid = styled(Grid)(({ theme }) => ({
@@ -20,7 +20,7 @@ export const HomeGrid = styled(Grid)(({ theme }) => ({
 }));
 
 /**
- *  styled AppBar, with embedded styles written in CSS-in-JS style.
+ *  @desc styled AppBar, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const SearchBar = styled(AppBar)(({ theme }) => ({
@@ -35,7 +35,7 @@ export const SearchBar = styled(AppBar)(({ theme }) => ({
 }));
 
 /**
- *  styled Paper, with embedded styles written in CSS-in-JS style.
+ *  @desc styled Paper, with embedded styles written in CSS-in-JS style.
  * 
  */
 export const Pagination = styled(Paper)(({ theme }) => ({
