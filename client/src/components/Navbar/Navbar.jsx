@@ -37,18 +37,26 @@ export default function Navbar() {
         navigate('/auth');
     }, [dispatch, navigate]);
 
+    // 1. Load the saved profile ONLY ONCE when the component mounts
+    useEffect(() => {
+        const savedProfile = localStorage.getItem('profile');
+
+        if (savedProfile) {
+            setUser(JSON.parse(savedProfile));
+        }
+    }, []); // Empty array ensures this runs only once
+
+    // 2. Check for token expiration when the route changes
     useEffect(() => {
         const token = user?.token;
-
         if (token) {
             const decodedToken = jwtDecode(token);
-            if (decodedToken.exp * 1000 < new Date().getTime()) { 
+            if (decodedToken.exp * 1000 < new Date().getTime()) {
                 logout();
             }
-          }
+        }
+    }, [location, user?.token]); 
 
-        setUser(JSON.parse(localStorage.getItem('profile')));
-    }, [location, logout, user?.token])
 
     return (
         <Styled.NavBar color='inherit' >

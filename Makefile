@@ -14,6 +14,8 @@ CLIENT_TARGET?="${HUB_USERNAME}/mern-memories-client"
 SERVER_TARGET?="${HUB_USERNAME}/mern-memories-server"
 NGINX_TARGET?="${HUB_USERNAME}/mern-memories-nginx"
 
+TEST_NAME?=""
+
 
 # ===========
 # TARGETS.
@@ -22,8 +24,11 @@ NGINX_TARGET?="${HUB_USERNAME}/mern-memories-nginx"
 # --- Testing Targets ---
 
 # client unit testing.
-client-test:
-	cd client && npm install && npm test
+test-all:
+	cd client && npm test
+
+test:
+	cd client && npm test -- ${TEST_NAME}.test.js
 
 
 # --- Setup Targets ---
