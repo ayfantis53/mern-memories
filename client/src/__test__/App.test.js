@@ -1,8 +1,8 @@
 // npm installs
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react';
-import { Provider            } from 'react-redux';
-import { ThemeProvider       } from '@mui/material';
+import { Provider } from 'react-redux';
+import { ThemeProvider } from '@mui/material';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
 // project imports
