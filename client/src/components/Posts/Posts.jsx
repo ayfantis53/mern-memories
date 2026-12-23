@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { Grid, CircularProgress } from '@mui/material';
 
 // project imports
-import Post      from "./Post/Post";
+import Post from "./Post/Post";
 import * as Styled from './Posts.styles';
 
 

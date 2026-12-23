@@ -1,13 +1,13 @@
 // npm installs
 import React from 'react';
+import { Provider } from 'react-redux';
 import ReactDOM from 'react-dom/client';
-import { Provider            } from 'react-redux';
-import { ThemeProvider       } from '@mui/material';
+import { ThemeProvider } from '@mui/material';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
 // project imports
 import './index.css';
-import App       from './App';
+import App from './App';
 import { theme } from './theme';
 import { store } from './app/store';
 import reportWebVitals from './reportWebVitals';

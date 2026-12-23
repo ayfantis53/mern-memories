@@ -1,8 +1,8 @@
 // npm installs
-import cors       from 'cors';
-import dotenv     from 'dotenv';
-import express    from 'express';
-import mongoose   from 'mongoose';
+import cors from 'cors';
+import dotenv from 'dotenv';
+import express from 'express';
+import mongoose from 'mongoose';
 import bodyParser from 'body-parser';
 
 // project imports
@@ -28,7 +28,7 @@ app.use('/api/user',  userRoutes);
 app.use('/api/posts', postRoutes);
 
 // set port env variables.
-const port          = process.env.PORT || 5000;
+const port = process.env.PORT || 5000;
 const mongoAtlasURL = process.env.ATLAS_URI;
 
 // Start the server & connect to database, PORT.

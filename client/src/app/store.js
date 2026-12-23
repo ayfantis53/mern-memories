@@ -1,7 +1,7 @@
 // npm installs
+import { thunk } from 'redux-thunk';
 import { configureStore } from '@reduxjs/toolkit';
 import { applyMiddleware, compose } from 'redux';
-import { thunk                    } from 'redux-thunk';
 
 // project imports
 import reducers from '../reducers/reducer';

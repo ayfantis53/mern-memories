@@ -28,9 +28,9 @@ function App() {
             {/* Route definitions mapping URL paths to page components */}
             <Routes>
               <Route path='/'             element       = { <Navigate replace to='/posts'/> } />
-              <Route path='/posts'        element       = { <Home/>                         } />
-              <Route path='/posts/search' exact element = { <Home/>                         } />
-              <Route path='/posts/:id'    element       = { <PostDetails/>                  } />
+              <Route path='/posts'        element       = { <Home/> } />
+              <Route path='/posts/search' exact element = { <Home/> } />
+              <Route path='/posts/:id'    element       = { <PostDetails/> } />
               <Route path='/auth'         element       = { (!user ? <Auth/> : <Navigate replace to='/posts'/>)} />
             </Routes>
         </Container> 

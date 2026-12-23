@@ -12,12 +12,12 @@
         case 'START_LOADING':
             return { 
                 ...state, 
-                isLoading:      true 
+                isLoading: true 
             };
         case 'END_LOADING':
             return { 
                 ...state, 
-                isLoading:      false 
+                isLoading: false 
             };
         // =====================
         // CREATE
@@ -35,19 +35,19 @@
         case 'FETCH_POST':
             return { 
                 ...state, 
-                post:          action.payload.post 
+                post: action.payload.post 
             };
         case 'FETCH_ALL':
             return { 
                 ...state,     
-                posts:         action.payload.data, 
-                currentPage:   action.payload.currentPage, 
+                posts: action.payload.data, 
+                currentPage: action.payload.currentPage, 
                 numberOfPages: action.payload.numberOfPages 
             };
         case 'FETCH_BY_SEARCH':
             return { 
                 ...state, 
-                posts:         action.payload.data 
+                posts: action.payload.data 
             };
         // =====================
         // UPDATE

@@ -135,7 +135,7 @@ describe('Navbar Component', () => {
 
         // Verify dispatch and navigate called.
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'LOGOUT' });
-        expect(mockNavigate).toHaveBeenCalledWith('/auth');
+        expect(mockNavigate).toHaveBeenCalledWith('/auth', { replace: true });
     });
 
     // =====================
@@ -156,7 +156,7 @@ describe('Navbar Component', () => {
         // Verify dispatch and navigate called and that token is expired.
         expect(jwtDecode).toHaveBeenCalledWith('expired-token');
         expect(mockDispatch).toHaveBeenCalledWith({ type: 'LOGOUT' });
-        expect(mockNavigate).toHaveBeenCalledWith('/auth');
+        expect(mockNavigate).toHaveBeenCalledWith('/auth', { replace: true });
     });
 
     // =====================
@@ -166,15 +166,16 @@ describe('Navbar Component', () => {
         const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
         localStorage.setItem('profile', 'invalid-json{');
 
-        // useEffect calls JSON.parse(localStorage.getItem('profile')) outside a try/catch,
-        // which will throw if localStorage has malformed JSON. 
-        // This test verifies the initial state catch block works if useEffect doesn't overwrite it.
-        expect(() => { renderComponent(); }).toThrow(SyntaxError);
+        // Render Navbar with required Theme and Router providers.
+        renderComponent();
 
         expect(consoleSpy).toHaveBeenCalledWith(
-          'Error parsing profile from localStorage:',
-          expect.any(SyntaxError)
+            'Error parsing profile from localStorage:',
+            expect.any(SyntaxError)
         );
+        // Also assert that your component rendered its default/fallback state
+        expect(screen.getByText(/Sign In/i)).toBeInTheDocument();
+
         consoleSpy.mockRestore();
     });
 

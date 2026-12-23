@@ -11,52 +11,73 @@ import memoriesLogo from '../../images/memories-Logo.png';
 import memoriesText from '../../images/memories-Text.png';
 
 
+/**
+ * Safely retrieves and parses the stored user profile from localStorage.
+ *
+ * @returns {Object|null} The parsed user profile object if found and valid, 
+ * or null if not found or if a parsing/storage error occurs.
+ */
+const getStoredUser = () => {
+    try {
+        const storedProfile = localStorage.getItem('profile');
+        return storedProfile ? JSON.parse(storedProfile) : null;
+    } catch (error) {
+        console.error('Error parsing profile from localStorage:', error);
+        return null;
+    }
+};
+
 /** ----------------------------------------------------------------------------------------
  * 
  * @returns the header with links to authentication and home
  * ----------------------------------------------------------------------------------------*/
 export default function Navbar() {
     
-    const dispatch        = useDispatch();
-    const navigate        = useNavigate();
-    const location        = useLocation();
-    const [user, setUser] = useState(() => {
-                                try {
-                                const storedProfile = localStorage.getItem('profile');
-                                return storedProfile ? JSON.parse(storedProfile) : null;
-                                } catch (error) {
-                                console.error('Error parsing profile from localStorage:', error);
-                                return null;
-                                }
-                            });
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const location = useLocation();
+    const [user, setUser] = useState(getStoredUser);
     
-    // Navigate to login page, delete user cookie.
+    //  Stabilize logout by removing location.pathname from dependencies
     const logout = useCallback(() => {
+        localStorage.removeItem('profile');
         dispatch({ type: 'LOGOUT' });
         setUser(null);
-        navigate('/auth');
+
+        // Read the current path directly instead of relying on the hook dependency
+        if (window.location.pathname !== '/auth') {
+            navigate('/auth', { replace: true });
+        }
     }, [dispatch, navigate]);
 
-    // 1. Load the saved profile ONLY ONCE when the component mounts
     useEffect(() => {
-        const savedProfile = localStorage.getItem('profile');
+        const currentUser = getStoredUser();
+        const token = currentUser?.token;
 
-        if (savedProfile) {
-            setUser(JSON.parse(savedProfile));
-        }
-    }, []); // Empty array ensures this runs only once
-
-    // 2. Check for token expiration when the route changes
-    useEffect(() => {
-        const token = user?.token;
         if (token) {
-            const decodedToken = jwtDecode(token);
-            if (decodedToken.exp * 1000 < new Date().getTime()) {
+            try {
+                const decodedToken = jwtDecode(token);
+
+                if (decodedToken.exp * 1000 < Date.now()) {
+                    logout();
+                    // Stop execution so we don't call setUser(currentUser) below.
+                    return; 
+                }
+            } catch (error) {
+                console.error('Invalid token:', error);
                 logout();
+                return;
             }
         }
-    }, [location, user?.token]); 
 
+        // Only update state if the user data actually changed to prevent unnecessary re-renders.
+        setUser((prevUser) => {
+            if (JSON.stringify(prevUser) !== JSON.stringify(currentUser)) {
+                return currentUser;
+            }
+            return prevUser;
+        });
+    }, [location, logout]);
 
     return (
         <Styled.NavBar color='inherit' >
@@ -70,15 +91,23 @@ export default function Navbar() {
                 {user ? (
                     <Styled.Div>
                         {/** FIRST INITIAL AVATAR LOGO */}
-                        <Styled.UserIcon alt={user?.result.name} src={user?.result.imageUrl}> {user.result.name.charAt(0)} </Styled.UserIcon>
+                        <Styled.UserIcon alt={user?.result.name} src={user?.result.imageUrl}> 
+                            {user.result.name.charAt(0)} 
+                        </Styled.UserIcon>
                         {/** USERNAME */}
-                        <Styled.Username variant='h6'> {user?.result.name} </Styled.Username>
+                        <Styled.Username variant='h6'>
+                             {user?.result.name} 
+                        </Styled.Username>
                         {/** LOGOUT BUTTON */}
-                        <Styled.LogoutBtn variant='contained' color='secondary' onClick={logout}> Logout </Styled.LogoutBtn>
+                        <Styled.LogoutBtn variant='contained' color='secondary' onClick={logout}> 
+                            Logout 
+                        </Styled.LogoutBtn>
                     </Styled.Div>
                 ) : (
                     /** SIGN IN BUTTON */
-                    <Button component={Styled.HomeLink} to='/auth' variant='contained' color='primary'> Sign In </Button>
+                    <Button component={Styled.HomeLink} to='/auth' variant='contained' color='primary'> 
+                        Sign In 
+                    </Button>
                 )}
             </Styled.Tools>
         </Styled.NavBar>

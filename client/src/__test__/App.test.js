@@ -7,8 +7,8 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 
 // project imports
 import App from '../App';
-import { store } from '../app/store';
 import { theme } from '../theme';
+import { store } from '../app/store';
 
 
 const google_client_id = process.env.REACT_APP_GOOGLE_CLIENT_ID;
