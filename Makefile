@@ -26,7 +26,6 @@ TEST_NAME?=""
 # client unit testing.
 test-all:
 	cd client && npm test
-
 test:
 	cd client && npm test -- ${TEST_NAME}.test.js
 
