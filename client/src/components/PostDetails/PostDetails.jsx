@@ -17,9 +17,9 @@ import { getPost, getPostsBySearch } from '../../actions/posts';
  * ----------------------------------------------------------------------------------------*/
 export default function PostDetails() {
 
-  const { id }                     = useParams();
-  const dispatch                   = useDispatch();
-  const navigate                   = useNavigate();
+  const { id } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { post, posts, isLoading } = useSelector((state) => state.posts);
 
   // Populate post on startup of page.
@@ -83,7 +83,7 @@ export default function PostDetails() {
       </Styled.PostCard>
 
       {/** RECOMMENDED POSTS */}
-      {!recommendedPosts.length && (
+      {!!recommendedPosts.length && (
         <Styled.Section>
           <Typography gutterBottom variant='h5'> You might also like: </Typography>
 

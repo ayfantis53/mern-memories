@@ -15,13 +15,13 @@ import Paginate from '../../components/Paginate/Paginate';
 // Mocks
 // =====================
 
-// Mock React-Redux hooks and the getPosts action.
+// Mock React-Redux.
 jest.mock('react-redux', () => ({
   useDispatch: jest.fn(),
   useSelector: jest.fn(),
 }));
 
-// Mock Redux Action Creators.
+// Mock Redux Actions (prevents actual API calls to localhost:5000).
 jest.mock('../../actions/posts', () => ({
   getPosts: jest.fn(),
 }));

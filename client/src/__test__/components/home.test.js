@@ -24,7 +24,7 @@ jest.mock('react-router', () => ({
     useLocation: jest.fn(),
 }));
 
-// Mock Redux Action Creators.
+// Mock Redux Actions (prevents actual API calls to localhost:5000).
 jest.mock('../../actions/posts', () => ({
     getPostsBySearch: jest.fn((query) => ({ type: 'FETCH_BY_SEARCH', payload: query })),
 }));

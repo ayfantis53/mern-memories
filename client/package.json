@@ -54,5 +54,8 @@
     "moduleNameMapper": {
       "^axios$": "axios/dist/node/axios.cjs"
     }
+  },
+  "devDependencies": {
+    "axios-mock-adapter": "^2.1.0"
   }
 }
